@@ -1,0 +1,33 @@
+# Copy to ~/.config/ascwatch/config.toml
+
+# Store front used to check that an app on sale can really be found.
+country = "us"
+# How long after a version goes on sale before "not found" is reported.
+visibility_grace_hours = 24
+
+[api]
+# App Store Connect > Users and Access > Integrations > App Store Connect API.
+# The key needs the App Manager or Admin role. The values here can also come from
+# ASCWATCH_KEY_ID, ASCWATCH_ISSUER_ID and ASCWATCH_KEY_PATH.
+key_id = "ABC123DEFG"
+issuer_id = "00000000-0000-0000-0000-000000000000"
+key_path = "~/.appstoreconnect/private_keys/AuthKey_ABC123DEFG.p8"
+
+[apps]
+# Bundle IDs, * works as a wildcard. Leave only empty to watch every app.
+only = []
+skip = ["com.example.internal-*"]
+
+# Approved versions that must wait. Without until, the hold lasts until you remove it.
+# With until, the version is released on that date or later.
+[[hold]]
+bundle = "com.example.notes"
+version = "2.4.0"
+reason = "release together with the website update"
+until = 2027-01-20
+
+[notify]
+macos = true
+# Optional. Gets every event as JSON on stdin. A string runs through the shell;
+# a list runs without one. examples/slack.py forwards events to Slack:
+# command = "python3 ~/.config/ascwatch/slack.py https://hooks.slack.com/services/..."

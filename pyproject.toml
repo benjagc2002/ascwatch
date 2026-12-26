@@ -1,0 +1,17 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "ascwatch"
+version = "0.1.0"
+description = "Release approved App Store versions and hear about rejections. One file, no dependencies."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+
+[project.scripts]
+ascwatch = "ascwatch:main"
+
+[tool.setuptools]
+py-modules = ["ascwatch"]
